@@ -1,30 +1,33 @@
 import React, { useState } from "react";
 
-export default function TaskForm({ addTask }) {
-  const [name, setName] = useState("");
-  const [category, setCategory] = useState("Work 💼");
+const TaskForm = ({ onAdd }) => {
+  const [title, setTitle] = useState("");
+  const [dueDate, setDueDate] = useState("");
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (!name.trim()) return;
-    addTask(name, category);
-    setName("");
+    if (!title.trim()) return;
+    onAdd({ title, dueDate, completed: false });
+    setTitle("");
+    setDueDate("");
   };
 
   return (
-    <form onSubmit={handleSubmit} style={{display: "flex", gap: "10px", marginTop: "10px"}}>
+    <form onSubmit={handleSubmit} className="task-form">
       <input
-        value={name}
-        onChange={e => setName(e.target.value)}
+        type="text"
         placeholder="Enter task..."
-        style={{flex: 1, padding: "5px"}}
+        value={title}
+        onChange={(e) => setTitle(e.target.value)}
       />
-      <select value={category} onChange={e => setCategory(e.target.value)}>
-        <option>Work 💼</option>
-        <option>Study 📚</option>
-        <option>Personal 🏠</option>
-      </select>
-      <button>Add</button>
+      <input
+        type="date"
+        value={dueDate}
+        onChange={(e) => setDueDate(e.target.value)}
+      />
+      <button type="submit">Add Task</button>
     </form>
   );
-}
+};
+
+export default TaskForm;
